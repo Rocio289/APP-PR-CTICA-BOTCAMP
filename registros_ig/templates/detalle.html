@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ pelicula.Title }} ({{ pelicula.Year }})</h2>
+
+<div>
+  <img src="{{ pelicula.Poster }}" alt="Poster" style="width:200px;">
+  <p><strong>Director:</strong> {{ pelicula.Director }}</p>
+  <p><strong>Género:</strong> {{ pelicula.Genre }}</p>
+  <p><strong>Sinopsis:</strong> {{ pelicula.Plot }}</p>
+</div>
+
+<hr>
+<h3>Comentarios</h3>
+{% if comentarios %}
+  {% for c in comentarios %}
+    <article>
+      <strong>{{ c['persona'] }}</strong> — <small>{{ c['fecha'] }}</small><br>
+      {{ c['comentario'] }}
+    </article>
+  {% endfor %}
+{% else %}
+  <p>No hay comentarios todavía.</p>
+{% endif %}
+
+<form method="POST">
+  <label>Tu nombre:</label>
+  <input type="text" name="persona" required>
+  <label>Comentario:</label>
+  <textarea name="comentario" required></textarea>
+  <button type="submit">Guardar comentario</button>
+</form>
+{% endblock %}
