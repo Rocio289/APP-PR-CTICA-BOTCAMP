@@ -1,4 +1,4 @@
-from registros_ig import app
+from registros_peliculas import app
 
 if __name__ == "__main__":
     app.run(debug=True)

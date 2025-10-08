@@ -24,10 +24,17 @@
 {% endif %}
 
 <form method="POST">
-  <label>Tu nombre:</label>
-  <input type="text" name="persona" required>
-  <label>Comentario:</label>
-  <textarea name="comentario" required></textarea>
-  <button type="submit">Guardar comentario</button>
+  {{ form.hidden_tag() }}
+  <div>
+    {{ form.persona.label }}<br>
+    {{ form.persona(size=40) }}
+  </div>
+  <div>
+    {{ form.comentario.label }}<br>
+    {{ form.comentario(rows=4, cols=40) }}
+  </div>
+  <div>
+    {{ form.submit(class="btn btn-primary") }}
+  </div>
 </form>
 {% endblock %}

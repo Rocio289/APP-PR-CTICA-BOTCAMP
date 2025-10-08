@@ -1,5 +1,5 @@
 import sqlite3
-from registros_ig import ORIGIN_DATA
+from registros_peliculas import ORIGIN_DATA
 
 class Conexion:
     def __init__(self, querySql, params=[]):

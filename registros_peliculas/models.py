@@ -1,4 +1,4 @@
-from registros_ig.conexion import Conexion
+from registros_peliculas.conexion import Conexion
 
 def select_all_comments():
     conect = Conexion("SELECT * FROM comentario ORDER BY fecha DESC;")
