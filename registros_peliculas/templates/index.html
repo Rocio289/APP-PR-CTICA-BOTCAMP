@@ -1,25 +1,35 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Buscar películas</h2>
+<h2 class="mb-4">Buscar películas</h2>
 
-<form method="POST">
-  <input type="text" name="titulo" placeholder="Título de la película" required>
-  <input type="text" name="anio" placeholder="Año (opcional)">
-  <button type="submit">Buscar</button>
+<form method="POST" class="row g-3 mb-4">
+  <div class="col-md-6">
+    <input type="text" class="form-control" name="titulo" placeholder="Título de la película" required>
+  </div>
+  <div class="col-md-3">
+    <input type="text" class="form-control" name="anio" placeholder="Año (opcional)">
+  </div>
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-rosa w-100">Buscar</button>
+  </div>
 </form>
 
-<section>
+<div class="row row-cols-1 row-cols-md-3 g-4">
   {% if peliculas %}
     {% for p in peliculas %}
-      <article>
-        <img src="{{ p.Poster }}" alt="Poster" style="width:150px;">
-        <h3>{{ p.Title }} ({{ p.Year }})</h3>
-        <a href="{{ url_for('detalle', id_pelicula=p.imdbID) }}">Ver detalle</a>
-      </article>
+      <div class="col">
+        <div class="card h-100">
+          <img src="{{ p.Poster }}" class="card-img-top" alt="Poster">
+          <div class="card-body">
+            <h5 class="card-title">{{ p.Title }} ({{ p.Year }})</h5>
+            <a href="{{ url_for('detalle', id_pelicula=p.imdbID) }}" class="btn btn-rosa mt-2 w-100">Ver detalle</a>
+          </div>
+        </div>
+      </div>
     {% endfor %}
   {% else %}
     <p>No se ha hecho ninguna búsqueda todavía.</p>
   {% endif %}
-</section>
+</div>
 {% endblock %}

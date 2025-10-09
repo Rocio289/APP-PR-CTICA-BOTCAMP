@@ -1,0 +1,20 @@
+.btn-rosa {
+    background-color: #ffb6c1 !important; 
+    color: #000 !important;
+    border: none;
+    border-radius: 0.375rem;
+}
+
+.btn-rosa:hover {
+    background-color: #ff99aa !important;
+    color: #000 !important;
+}
+
+.card {
+    border-radius: 0.5rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}

@@ -1,40 +1,45 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>{{ pelicula.Title }} ({{ pelicula.Year }})</h2>
+<h2 class="mb-3">{{ pelicula.Title }} ({{ pelicula.Year }})</h2>
 
-<div>
-  <img src="{{ pelicula.Poster }}" alt="Poster" style="width:200px;">
-  <p><strong>Director:</strong> {{ pelicula.Director }}</p>
-  <p><strong>Género:</strong> {{ pelicula.Genre }}</p>
-  <p><strong>Sinopsis:</strong> {{ pelicula.Plot }}</p>
+<div class="row mb-4">
+  <div class="col-md-4">
+    <img src="{{ pelicula.Poster }}" class="img-fluid" alt="Poster">
+  </div>
+  <div class="col-md-8">
+    <p><strong>Director:</strong> {{ pelicula.Director }}</p>
+    <p><strong>Género:</strong> {{ pelicula.Genre }}</p>
+    <p><strong>Sinopsis:</strong> {{ pelicula.Plot }}</p>
+  </div>
 </div>
 
-<hr>
 <h3>Comentarios</h3>
-{% if comentarios %}
-  {% for c in comentarios %}
-    <article>
-      <strong>{{ c['persona'] }}</strong> — <small>{{ c['fecha'] }}</small><br>
-      {{ c['comentario'] }}
-    </article>
-  {% endfor %}
-{% else %}
-  <p>No hay comentarios todavía.</p>
-{% endif %}
+<div class="mb-4">
+  {% if comentarios %}
+    {% for c in comentarios %}
+      <div class="card mb-2">
+        <div class="card-body">
+          <h6 class="card-subtitle mb-1 text-muted">{{ c['persona'] }} — {{ c['fecha'] }}</h6>
+          <p class="card-text">{{ c['comentario'] }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No hay comentarios todavía.</p>
+  {% endif %}
+</div>
 
-<form method="POST">
-  {{ form.hidden_tag() }}
-  <div>
-    {{ form.persona.label }}<br>
-    {{ form.persona(size=40) }}
+<h4>Agregar comentario</h4>
+<form method="POST" class="mb-4">
+  <div class="mb-3">
+    <label class="form-label">Tu nombre</label>
+    <input type="text" class="form-control" name="persona" required>
   </div>
-  <div>
-    {{ form.comentario.label }}<br>
-    {{ form.comentario(rows=4, cols=40) }}
+  <div class="mb-3">
+    <label class="form-label">Comentario</label>
+    <textarea class="form-control" name="comentario" rows="3" required></textarea>
   </div>
-  <div>
-    {{ form.submit(class="btn btn-primary") }}
-  </div>
+  <button type="submit" class="btn btn-rosa">Guardar comentario</button>
 </form>
 {% endblock %}

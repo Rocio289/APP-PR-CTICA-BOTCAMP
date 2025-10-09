@@ -1,1 +1,1 @@
-SECRET_KEY = "tt3896198&apikey=27961cad"
+SECRET_KEY = "27961cad"
