@@ -32,14 +32,18 @@
 
 <h4>Agregar comentario</h4>
 <form method="POST" class="mb-4">
+  {{ form.hidden_tag() }}
+  
   <div class="mb-3">
     <label class="form-label">Tu nombre</label>
-    <input type="text" class="form-control" name="persona" required>
+    {{ form.persona(class="form-control", placeholder="Ingresa tu nombre") }}
   </div>
+  
   <div class="mb-3">
     <label class="form-label">Comentario</label>
-    <textarea class="form-control" name="comentario" rows="3" required></textarea>
+    {{ form.comentario(class="form-control", rows=3, placeholder="Escribe tu comentario") }}
   </div>
+  
   <button type="submit" class="btn btn-rosa">Guardar comentario</button>
 </form>
 {% endblock %}
