@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
+    
     <header>
         <div class="container">
             <nav>
@@ -15,14 +16,14 @@
                     <li><strong>🎬 Registro de Películas</strong></li>
                 </ul>
                 <ul>
-                    <li><a href="{{ url_for('index') }}">Inicio</a></li>
-                    <li><a href="{{ url_for('buscar') }}">Buscar</a></li>
-                    <li><a href="{{ url_for('agregar') }}">Agregar película</a></li>
+                    <li><a class="miTituloNav" href="{{ url_for('index') }}">Inicio</a></li>
+                    <li><a class="miTituloNav" href="{{ url_for('index') }}">Buscar</a></li>
+                    <li><a class="miTituloNav" href="{{ url_for('detalle', id_pelicula='tt0133093') }}">Agregar película</a></li>
                 </ul>
             </nav>
         </div>
     </header>
-
+    
     <main class="container">
         {% with messages = get_flashed_messages(with_categories=true) %}
           {% if messages %}
@@ -39,7 +40,7 @@
 
     <footer>
         <div class="container">
-            &copy; 2025 RolandoLopez
+            &copy; 2025 Rocío Martínez
         </div>
     </footer>
 </body>

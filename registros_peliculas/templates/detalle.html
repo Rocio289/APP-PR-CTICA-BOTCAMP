@@ -1,63 +1,53 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
-{% block content %}
-<h2 class="mb-3">{{ pelicula.Title }} ({{ pelicula.Year }})</h2>
+{% block contenido %}
+<h2>{{ pelicula.Title }} ({{ pelicula.Year }})</h2>
 
-<div class="row mb-4">
-  <div class="col-md-4">
-    <img src="{{ pelicula.Poster }}" class="img-fluid" alt="Poster">
-  </div>
-  <div class="col-md-8">
-    <p><strong>Director:</strong> {{ pelicula.Director }}</p>
-    <p><strong>Género:</strong> {{ pelicula.Genre }}</p>
-    <p><strong>Sinopsis:</strong> {{ pelicula.Plot }}</p>
-  </div>
+<div class="grid">
+    <div>
+        <img src="{{ pelicula.Poster }}" alt="Poster de {{ pelicula.Title }}">
+    </div>
+    <div>
+        <p><strong>Director:</strong> {{ pelicula.Director }}</p>
+        <p><strong>Género:</strong> {{ pelicula.Genre }}</p>
+        <p><strong>Sinopsis:</strong> {{ pelicula.Plot }}</p>
+    </div>
 </div>
 
 <h3>Comentarios</h3>
-<div class="mb-4">
-  {% if comentarios %}
+{% if comentarios %}
     {% for c in comentarios %}
-      <div class="card mb-2">
-        <div class="card-body">
-          <h6 class="card-subtitle mb-1 text-muted">{{ c['persona'] }} — {{ c['fecha'] }}</h6>
-          <p class="card-text">{{ c['comentario'] }}</p>
-        </div>
-      </div>
+    <div>
+        <p><strong>{{ c['persona'] }} — {{ c['fecha'] }}</strong></p>
+        <p>{{ c['comentario'] }}</p>
+    </div>
     {% endfor %}
-  {% else %}
-    <p>No hay comentarios todavía.</p>
-  {% endif %}
-</div>
+{% else %}
+<p>No hay comentarios todavía.</p>
+{% endif %}
 
 <h4>Agregar comentario</h4>
-<form method="POST" class="mb-4">
-  {{ form.hidden_tag() }}
+<form method="POST">
+    {{ form.hidden_tag() }}
 
-  <div class="mb-3">
-    {{ form.persona.label(class="form-label") }}
-    {{ form.persona(class="form-control", placeholder="Ingresa tu nombre") }}
+    {{ form.persona }}<br>
     {% if form.persona.errors %}
-      <ul class="errors">
+        <ul class="errors">
         {% for error in form.persona.errors %}
-          <li>{{ error }}</li>
+            <li>{{ error }}</li>
         {% endfor %}
-      </ul>
+        </ul>
     {% endif %}
-  </div>
 
-  <div class="mb-3">
-    {{ form.comentario.label(class="form-label") }}
-    {{ form.comentario(class="form-control", rows=3, placeholder="Escribe tu comentario") }}
+    {{ form.comentario }}<br>
     {% if form.comentario.errors %}
-      <ul class="errors">
+        <ul class="errors">
         {% for error in form.comentario.errors %}
-          <li>{{ error }}</li>
+            <li>{{ error }}</li>
         {% endfor %}
-      </ul>
+        </ul>
     {% endif %}
-  </div>
 
-  {{ form.submit(class="btn btn-rosa") }}
+    {{ form.submit(class="btn-rosa") }}
 </form>
 {% endblock %}

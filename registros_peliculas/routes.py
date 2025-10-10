@@ -16,7 +16,6 @@ def validarFormulario(datosFormulario):
         errores.append("El comentario no puede ir vacío.")
     return errores
 
-
 @app.route("/", methods=["GET", "POST"])
 def index():
     peliculas = []
@@ -34,7 +33,6 @@ def index():
             flash("No se encontraron resultados o error con la API.", "warning")
 
     return render_template("index.html", peliculas=peliculas)
-
 
 @app.route("/detalle/<id_pelicula>", methods=["GET", "POST"])
 def detalle(id_pelicula):
@@ -59,7 +57,6 @@ def detalle(id_pelicula):
 
     url = f"http://www.omdbapi.com/?apikey={API_KEY}&i={id_pelicula}"
     pelicula = requests.get(url).json()
-
     comentarios = select_comments_by_movie(id_pelicula)
 
     return render_template("detalle.html", pelicula=pelicula, comentarios=comentarios, form=form)
