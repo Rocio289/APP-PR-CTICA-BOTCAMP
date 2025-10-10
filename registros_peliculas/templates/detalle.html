@@ -27,7 +27,7 @@
 {% endif %}
 
 <h4>Agregar comentario</h4>
-<form method="POST">
+<form method="POST" style="text-align: center;">
     {{ form.hidden_tag() }}
 
     {{ form.persona }}<br>
@@ -48,6 +48,8 @@
         </ul>
     {% endif %}
 
-    {{ form.submit(class="btn-rosa") }}
+    <div style="margin-top: 0.5em;">
+        {{ form.submit(class="btn-rosa") }}
+    </div>
 </form>
 {% endblock %}

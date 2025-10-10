@@ -3,15 +3,18 @@
 {% block contenido %}
 <h1>Buscar películas</h1>
 
-<form action="{{ url_for('index') }}" method="post">
+
+<form action="{{ url_for('index') }}" method="post" style="display: flex; justify-content: center; gap: 0.5em; margin-bottom: 1em;">
     <input type="text" name="titulo" placeholder="Ingrese el título de la película">
     <button type="submit" class="btn-rosa">Buscar</button>
 </form>
 
-<form action="{{ url_for('index') }}" method="post">
+
+<form action="{{ url_for('index') }}" method="post" style="display: flex; justify-content: center; gap: 0.5em; margin-bottom: 1em;">
     <input type="text" name="anio" placeholder="Ingrese el año (opcional)">
     <button type="submit" class="btn-rosa">Buscar</button>
 </form>
+
 
 {% if peliculas %}
 <div class="grid">
