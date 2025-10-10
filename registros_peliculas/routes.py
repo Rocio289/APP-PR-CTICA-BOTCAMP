@@ -8,13 +8,6 @@ import os
 
 API_KEY = os.getenv("OMDB_API_KEY")
 
-def validarFormulario(datosFormulario):
-    errores = []
-    if not datosFormulario['persona']:
-        errores.append("El nombre no puede ir vacío.")
-    if not datosFormulario['comentario']:
-        errores.append("El comentario no puede ir vacío.")
-    return errores
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -34,30 +27,27 @@ def index():
 
     return render_template("index.html", peliculas=peliculas)
 
+
 @app.route("/detalle/<id_pelicula>", methods=["GET", "POST"])
 def detalle(id_pelicula):
     form = CommentForm()
 
-    if request.method == "POST":
-        datos = {
-            'persona': form.persona.data,
-            'comentario': form.comentario.data
-        }
+    if form.validate_on_submit():
+        fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
+        insert_comment((id_pelicula, form.persona.data, form.comentario.data, fecha))
+        flash("Comentario guardado correctamente ✅", "success")
+        return redirect(f"/detalle/{id_pelicula}")
+    elif request.method == "POST":
+        
+        for field, errors in form.errors.items():
+            for error in errors:
+                flash(error, "error")
 
-        errores = validarFormulario(datos)
-
-        if len(errores) == 0:
-            fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
-            insert_comment((id_pelicula, datos['persona'], datos['comentario'], fecha))
-            flash("Comentario guardado correctamente ✅", "success")
-            return redirect(f"/detalle/{id_pelicula}")
-        else:
-            for e in errores:
-                flash(e, "error")
 
     url = f"http://www.omdbapi.com/?apikey={API_KEY}&i={id_pelicula}"
     pelicula = requests.get(url).json()
     comentarios = select_comments_by_movie(id_pelicula)
 
     return render_template("detalle.html", pelicula=pelicula, comentarios=comentarios, form=form)
+
 

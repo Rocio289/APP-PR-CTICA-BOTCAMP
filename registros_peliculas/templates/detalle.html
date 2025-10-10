@@ -27,10 +27,11 @@
 {% endif %}
 
 <h4>Agregar comentario</h4>
-<form method="POST" style="text-align: center;">
+<form method="POST" novalidate>
     {{ form.hidden_tag() }}
 
-    {{ form.persona }}<br>
+    {{ form.persona.label }}
+    {{ form.persona(placeholder="Ingresa tu nombre") }}
     {% if form.persona.errors %}
         <ul class="errors">
         {% for error in form.persona.errors %}
@@ -39,7 +40,8 @@
         </ul>
     {% endif %}
 
-    {{ form.comentario }}<br>
+    {{ form.comentario.label }}
+    {{ form.comentario(placeholder="Escribe tu comentario") }}
     {% if form.comentario.errors %}
         <ul class="errors">
         {% for error in form.comentario.errors %}
