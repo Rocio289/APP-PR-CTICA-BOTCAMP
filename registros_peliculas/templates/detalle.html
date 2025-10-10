@@ -33,17 +33,31 @@
 <h4>Agregar comentario</h4>
 <form method="POST" class="mb-4">
   {{ form.hidden_tag() }}
-  
+
   <div class="mb-3">
-    <label class="form-label">Tu nombre</label>
+    {{ form.persona.label(class="form-label") }}
     {{ form.persona(class="form-control", placeholder="Ingresa tu nombre") }}
+    {% if form.persona.errors %}
+      <ul class="errors">
+        {% for error in form.persona.errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
   </div>
-  
+
   <div class="mb-3">
-    <label class="form-label">Comentario</label>
+    {{ form.comentario.label(class="form-label") }}
     {{ form.comentario(class="form-control", rows=3, placeholder="Escribe tu comentario") }}
+    {% if form.comentario.errors %}
+      <ul class="errors">
+        {% for error in form.comentario.errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
   </div>
-  
-  <button type="submit" class="btn btn-rosa">Guardar comentario</button>
+
+  {{ form.submit(class="btn btn-rosa") }}
 </form>
 {% endblock %}

@@ -2,39 +2,46 @@ from registros_peliculas.conexion import Conexion
 
 def select_all_comments():
     conect = Conexion("SELECT * FROM comentario ORDER BY fecha DESC;")
-    filas = conect.res.fetchall()
-    columnas = conect.res.description
+    filas = conect.res.fetchall()  
+    columnas = conect.res.description  
 
     lista_diccionario = []
+    
     for f in filas:
+        posicion = 0
         diccionario = {}
-        for i, c in enumerate(columnas):
-            diccionario[c[0]] = f[i]
+        for c in columnas:
+            diccionario[c[0]] = f[posicion]
+            posicion += 1
         lista_diccionario.append(diccionario)
 
     conect.con.close()
     return lista_diccionario
 
+
 def insert_comment(registroForm):
-   
-    conect = Conexion(
+    conectInsert = Conexion(
         "INSERT INTO comentario (id_pelicula, persona, comentario, fecha) VALUES (?,?,?,?);",
         registroForm
     )
-    conect.con.commit()
-    conect.con.close()
+    conectInsert.con.commit()  
+    conectInsert.con.close()
+
 
 def select_comments_by_movie(id_pelicula):
-    conect = Conexion(f"SELECT * FROM comentario WHERE id_pelicula='{id_pelicula}' ORDER BY fecha DESC;")
-    filas = conect.res.fetchall()
-    columnas = conect.res.description
+    conectSelect = Conexion(f"SELECT * FROM comentario WHERE id_pelicula='{id_pelicula}' ORDER BY fecha DESC;")
+    filas = conectSelect.res.fetchall()  
+    columnas = conectSelect.res.description  
 
     lista_diccionario = []
+    
     for f in filas:
+        posicion = 0
         diccionario = {}
-        for i, c in enumerate(columnas):
-            diccionario[c[0]] = f[i]
+        for c in columnas:
+            diccionario[c[0]] = f[posicion]
+            posicion += 1
         lista_diccionario.append(diccionario)
 
-    conect.con.close()
+    conectSelect.con.close()
     return lista_diccionario
