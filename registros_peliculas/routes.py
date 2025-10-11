@@ -35,7 +35,7 @@ def detalle(id_pelicula):
     if form.validate_on_submit():
         fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
         insert_comment((id_pelicula, form.persona.data, form.comentario.data, fecha))
-        flash("Comentario guardado correctamente ✅", "success")
+        flash("Comentario guardado correctamente", "success")
         return redirect(f"/detalle/{id_pelicula}")
     
 
