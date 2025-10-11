@@ -1,3 +1,6 @@
+## Aplicación web Flask con Sqlite
+- Programa hecho en python con el framework flask y sqlite
+
 ## Estructura del proyecto
 ```
 main.py → Punto de entrada de la aplicación.
