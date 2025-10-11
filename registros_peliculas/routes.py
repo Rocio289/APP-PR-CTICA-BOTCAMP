@@ -37,12 +37,7 @@ def detalle(id_pelicula):
         insert_comment((id_pelicula, form.persona.data, form.comentario.data, fecha))
         flash("Comentario guardado correctamente ✅", "success")
         return redirect(f"/detalle/{id_pelicula}")
-    elif request.method == "POST":
-        
-        for field, errors in form.errors.items():
-            for error in errors:
-                flash(error, "error")
-
+    
 
     url = f"http://www.omdbapi.com/?apikey={API_KEY}&i={id_pelicula}"
     pelicula = requests.get(url).json()
